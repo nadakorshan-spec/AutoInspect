@@ -1,19 +1,11 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  FlatList,
-  Pressable,
-  TextInput,
-  RefreshControl,
-} from 'react-native';
+import { View, Text, StyleSheet, FlatList, Pressable, TextInput, RefreshControl,} from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { Ionicons } from '@expo/vector-icons';
-import { getAllVehicles } from '../../database/database';
-import { COLORS, RADIUS, SPACING, SHADOW } from '../../constants/theme';
-import { EmptyState, LoadingBlock, StatusBadge } from '../../components/UI';
+import { getAllVehicles } from '../database/database';
+import { COLORS, RADIUS, SPACING, SHADOW } from '../constants/theme';
+import { EmptyState, LoadingBlock, StatusBadge } from '../components/UI';
 
 const FILTERS = ['All', 'Car', 'Truck', 'Motorcycle'];
 
@@ -52,7 +44,7 @@ export default function VehiclesScreen() {
     }
   }, [db]);
 
-  // Refresh when the tab gains focus (e.g. after adding/editing in Management).
+  // Refresh when the tab gains focus.
   useFocusEffect(
     useCallback(() => {
       loadVehicles();
@@ -64,7 +56,7 @@ export default function VehiclesScreen() {
     loadVehicles();
   };
 
-  const filtered = useMemo(() => {
+   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return vehicles.filter((v) => {
       const matchesFilter = filter === 'All' || v.vehicle_type === filter;

@@ -19,9 +19,9 @@ import {
   updateVehicle,
   deleteVehicle,
   getVehicleById,
-} from '../../database/database';
-import { validateEngine, validateVehicle } from '../../constants/validation';
-import { COLORS, RADIUS, SPACING, SHADOW } from '../../constants/theme';
+} from '../database/database';
+import { validateEngine, validateVehicle } from '../constants/validation';
+import { COLORS, RADIUS, SPACING, SHADOW } from '../constants/theme';
 import {
   ScreenContainer,
   Card,
@@ -33,7 +33,7 @@ import {
   EmptyState,
   StatusBadge,
   Chip,
-} from '../../components/UI';
+} from '../components/UI';
 
 const VEHICLE_TYPES = ['Car', 'Truck', 'Motorcycle'];
 const FUEL_TYPES = ['Gasoline', 'Diesel', 'Electric'];

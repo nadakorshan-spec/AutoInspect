@@ -4,11 +4,11 @@ import { useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import * as Notifications from 'expo-notifications';
 import { Ionicons } from '@expo/vector-icons';
-import { getVehicleCounts } from '../../database/database';
-import { fetchInspectionReports } from '../../services/inspectionService';
-import { isFirebaseConfigured, auth } from '../../services/firebaseConfig';
+import { getVehicleCounts } from '../database/database';
+import { fetchInspectionReports } from '../services/inspectionService';
+import { isFirebaseConfigured, auth } from '../services/firebaseConfig';
 import { signInAnonymously } from 'firebase/auth';
-import { COLORS, RADIUS, SPACING, SHADOW } from '../../constants/theme';
+import { COLORS, RADIUS, SPACING, SHADOW } from '../constants/theme';
 import {
   ScreenContainer,
   Card,
@@ -18,7 +18,7 @@ import {
   Input,
   DateTimeField,
   EmptyState,
-} from '../../components/UI';
+} from '../components/UI';
 
 const ANDROID_CHANNEL_ID = 'inspection-reminders';
 let androidChannelSetupPromise = null;
@@ -27,14 +27,8 @@ async function ensureAndroidNotificationChannel() {
   if (Platform.OS !== 'android') return;
   if (typeof Notifications.setNotificationChannelAsync !== 'function') return;
 
-  // Reuse one in-flight setup to avoid duplicate native calls.
   if (!androidChannelSetupPromise) {
     androidChannelSetupPromise = (async () => {
-      // Minimal, valid channel config.
-      // Important: do NOT pass `sound` (e.g. 'default'). On Android the native
-      // implementation treats `sound` as a raw resource filename and resolves it;
-      // passing 'default' takes the custom-sound path and causes a native NPE.
-      // Omitting `sound` uses the system default notification sound.
       const importance =
         Notifications.AndroidImportance?.HIGH ?? Notifications.AndroidImportance?.DEFAULT ?? 4;
       await Notifications.setNotificationChannelAsync(ANDROID_CHANNEL_ID, {
@@ -52,7 +46,6 @@ async function ensureAndroidNotificationChannel() {
 }
 
 function formatTriggerDate(trigger) {
-  // Expo may return trigger.date as a timestamp (ms) or a Date-like value depending on platform.
   if (!trigger) return 'Scheduled';
   let d = null;
   if (trigger.type === 'date' || trigger.type === 'calendar') {
@@ -60,7 +53,6 @@ function formatTriggerDate(trigger) {
     else if (trigger.date) d = new Date(trigger.date);
     else if (typeof trigger.value === 'number') d = new Date(trigger.value);
   } else if (trigger.type === 'timeInterval' && typeof trigger.seconds === 'number') {
-    // Best-effort for test notifications (seconds from now at scheduling time is not persisted as a date).
     return `In about ${Math.round(trigger.seconds)} seconds`;
   }
   if (d && !Number.isNaN(d.getTime())) {

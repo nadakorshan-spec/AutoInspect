@@ -2,15 +2,10 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Alert, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { signInAnonymously } from 'firebase/auth';
-import { auth, isFirebaseConfigured } from '../../services/firebaseConfig';
-import {
-  subscribeInspectionReports,
-  addInspectionReport,
-  updateInspectionReport,
-  deleteInspectionReport,
-} from '../../services/inspectionService';
-import { validateInspection } from '../../constants/validation';
-import { COLORS, RADIUS, SPACING, SHADOW } from '../../constants/theme';
+import { auth, isFirebaseConfigured } from '../services/firebaseConfig';
+import { subscribeInspectionReports, addInspectionReport, updateInspectionReport, deleteInspectionReport,} from '../services/inspectionService';
+import { validateInspection } from '../constants/validation';
+import { COLORS, RADIUS, SPACING, SHADOW } from '../constants/theme';
 import {
   ScreenContainer,
   Card,
@@ -22,7 +17,7 @@ import {
   EmptyState,
   LoadingBlock,
   StatusBadge,
-} from '../../components/UI';
+} from '../components/UI';
 
 const INSPECTION_TYPES = [
   'General Inspection',

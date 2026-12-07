@@ -1,6 +1,4 @@
 // Firestore CRUD for inspection reports.
-// This is a separate cloud entity (not related to SQLite vehicles/engines).
-// All writes use Firestore document IDs as required.
 
 import {
   collection,
@@ -24,12 +22,10 @@ function getReportsRef() {
 }
 
 export function subscribeInspectionReports(onData, onError) {
-  // Real-time listener (similar to instructor's onSnapshot usage).
   return onSnapshot(
     getReportsRef(),
     (snapshot) => {
       const data = snapshot.docs.map((d) => ({ ...d.data(), id: d.id }));
-      // Sort newest first by inspectionDate then title (client-side to avoid index needs).
       data.sort((a, b) => (b.inspectionDate || '').localeCompare(a.inspectionDate || ''));
       onData(data);
     },

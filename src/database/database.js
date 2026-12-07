@@ -1,12 +1,8 @@
-// SQLite database setup for AutoInspect.
-// This follows the instructor's Lesson 12 pattern: create tables in an async init function
-// that is passed to <SQLiteProvider onInit={...}> in the root layout.
 
 export async function initializeDatabase(db) {
-  // Enforce foreign key constraints (SQLite has them off by default).
+  // Enforce foreign key constraints.
   await db.execAsync('PRAGMA foreign_keys = ON;');
 
-  // Engines table stores engine specifications. A vehicle references one engine.
   await db.execAsync(`
     CREATE TABLE IF NOT EXISTS engines (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -20,7 +16,6 @@ export async function initializeDatabase(db) {
   `);
 
   // Vehicles table stores the common vehicle fields plus type-specific fields.
-  // vehicle_type decides which extra columns are meaningful.
   await db.execAsync(`
     CREATE TABLE IF NOT EXISTS vehicles (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -44,7 +39,7 @@ export async function initializeDatabase(db) {
   `);
 }
 
-// ---------- Engine queries ----------
+//Engine queries 
 
 export async function getAllEngines(db) {
   return db.getAllAsync('SELECT * FROM engines ORDER BY id DESC;');
@@ -94,8 +89,7 @@ export async function deleteEngine(db, id) {
   return db.runAsync('DELETE FROM engines WHERE id = ?;', id);
 }
 
-// ---------- Vehicle queries ----------
-
+// Vehicle queries
 export async function getAllVehicles(db) {
   // Join engine info so the list/details can show the engine name.
   return db.getAllAsync(`

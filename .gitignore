@@ -42,3 +42,8 @@ yarn-error.*
 dist-web/ 
 .env
 dist-android/
+
+AGENTS.md
+DISCUSSION_GUIDE.md
+COMPLIANCE_CHECKLIST.md
+TESTING_REPORT.md
